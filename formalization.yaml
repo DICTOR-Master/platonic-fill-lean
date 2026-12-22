@@ -42,6 +42,21 @@ classification:
   msc2020: ["52C22", "52B10", "11J72", "03B35"]
 
 sources:
+  - title: "Which Platonic Solids Fill Space: Aristotle's Error, Machine-Checked"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.24523530"
+    type: "paper"
+    location: "Zenodo, paper #122, Version 1 (25 November 2026; all versions 10.5281/zenodo.24523529)"
+    relationship: "formalizes"
+    note: >-
+      The source paper: Aristotle's error (no tiling by similar regular
+      tetrahedra), the other Platonic solids and their mixtures, and the
+      positive side (the cube alone; regular tetrahedra and octahedra
+      together, two to one).
+    author_endorsement: "participated"
   - title: "Mysteries in packing regular tetrahedra"
     authors:
       - "J. C. Lagarias"
@@ -185,10 +200,10 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux machines"
       prompting_notes: >-
-        DICTO asked for Aristotle's error in Lean as the next step on the
-        Dehn packets library, and for the other Platonic polyhedra with it;
-        for version 2, for the positive side of the paper (the cube alone,
-        tetrahedra and octahedra together).
+        DICTO proposed Aristotle's error in Lean as the next step on the
+        Dehn packets library, with the other Platonic polyhedra; for version
+        2, the positive side of the paper (the cube alone, tetrahedra and
+        octahedra together).
   spend_usd: "subscription-based"
   notes: >-
     DICTO posed the formalization and directed the work; every definition,
