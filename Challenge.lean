@@ -27,6 +27,9 @@ The regular polyhedra are the solution sets of their face inequalities `⟪N k, 
    and convex polytopes with `RationalAngles` (cubes, for instance), no tile is a copy of that polyhedron.
 4. `platonic_mix`: in a tiling of ℝ³ by similar copies of the five Platonic polyhedra and convex polytopes with
    `RationalAngles`, no tile is a dodecahedron or an icosahedron.
+5. `cube_tiling`, `octet_tiling` (the positive side): the cube fills space alone, and the regular tetrahedron and
+   the regular octahedron together fill space. `octet_two_to_one`: the tetrahedral–octahedral honeycomb as a lattice
+   tiling, every tile a translate of one of two regular tetrahedra and one regular octahedron of the same edge.
 
 **Sources.** Aristotle, *De Caelo* III.8, claimed that regular tetrahedra fill space; the refutation is credited
 to Regiomontanus (15th century), and the history is told by J. C. Lagarias and C. Zong, Notices AMS 59 (2012)
@@ -267,6 +270,37 @@ theorem platonic_mix {ι : Type*} (T : ConvexTiling ι R3)
     (hk : ∀ i, SimilarCopy (T.P i) teSet ∨ SimilarCopy (T.P i) ocSet ∨ SimilarCopy (T.P i) cuSet ∨
       SimilarCopy (T.P i) dhSet ∨ SimilarCopy (T.P i) ihSet ∨ RationalAngles (T.P i)) (i : ι) :
     ¬ SimilarCopy (T.P i) dhSet ∧ ¬ SimilarCopy (T.P i) ihSet := by
+  sorry
+
+end
+
+-- from Positive.lean and Octet.lean
+section
+open Set Module
+open scoped Pointwise
+
+/-- **The cube fills space alone**: the unit cubes form a tiling of 3-space. -/
+theorem cube_tiling : ∃ (ι : Type) (T : ConvexTiling ι R3), ∀ i, SimilarCopy (T.P i) cuSet := by
+  sorry
+
+/-- **The regular tetrahedron and the regular octahedron together fill space** (the tetrahedral–octahedral
+honeycomb; both solids occur). -/
+theorem octet_tiling : ∃ (ι : Type) (T : ConvexTiling ι R3),
+    (∀ i, SimilarCopy (T.P i) teSet ∨ SimilarCopy (T.P i) ocSet) ∧
+    (∃ i, SimilarCopy (T.P i) teSet) ∧ (∃ i, SimilarCopy (T.P i) ocSet) := by
+  sorry
+
+/-- **The octet honeycomb, two tetrahedra to one octahedron.** A tiling of 3-space indexed by `ℤ³ × {0, 1, 2}`: the
+tiles `(a, b, c, 0)` and `(a, b, c, 2)` are regular tetrahedra `g '' (¼ · teSet)`, the tile `(a, b, c, 1)` is a
+regular octahedron `g '' (½ · ocSet)` (all of edge `√2/2`), and every tile `(a, b, c, k)` is the tile `(0, 0, 0, k)`
+moved by `((a+b)/2, (a+c)/2, (b+c)/2)` (a vector of the face-centred cubic lattice). Tiles with distinct indices
+have disjoint interiors, so each lattice translate carries exactly two tetrahedra and one octahedron. -/
+theorem octet_two_to_one : ∃ T : ConvexTiling (ℤ × ℤ × ℤ × Fin 3) R3, ∀ a b c : ℤ,
+    (∃ g : R3 ≃ᵃⁱ[ℝ] R3, T.P (a, b, c, 0) = g '' ((4⁻¹ : ℝ) • teSet)) ∧
+    (∃ g : R3 ≃ᵃⁱ[ℝ] R3, T.P (a, b, c, 1) = g '' ((2⁻¹ : ℝ) • ocSet)) ∧
+    (∃ g : R3 ≃ᵃⁱ[ℝ] R3, T.P (a, b, c, 2) = g '' ((4⁻¹ : ℝ) • teSet)) ∧
+    ∀ k : Fin 3, T.P (a, b, c, k) =
+      (fun x => !₂[((a : ℝ) + b) / 2, ((a : ℝ) + c) / 2, ((b : ℝ) + c) / 2] + x) '' T.P (0, 0, 0, k) := by
   sorry
 
 end

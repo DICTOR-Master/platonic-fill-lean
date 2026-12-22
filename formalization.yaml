@@ -20,8 +20,12 @@ project:
     arctan of the golden ratio, arccos(1/sqrt 6) and arccos(sqrt(2/3)) are
     linearly independent over Q, by Niven's theorem (Mathlib niven) and a
     field argument. Tilings are locally finite by definition, and each
-    polyhedron is one fixed set in exact coordinates. None of
-    these theorems is new; the entry gives their Lean proofs. Audience:
+    polyhedron is one fixed set in exact coordinates. On the positive
+    side, version 2 of the entry proves that the cube fills space alone
+    and that regular tetrahedra and regular octahedra together fill space:
+    the tetrahedral-octahedral honeycomb, as a lattice tiling with two
+    tetrahedra to one octahedron, all of one edge. None of these theorems
+    is new; the entry gives their Lean proofs. Audience:
     researchers on tilings and polyhedra, and Mathlib contributors.
   authors:
     - name: "DICTO"
@@ -100,8 +104,9 @@ sources:
       regular polyhedra fills space, periodically or not, apart from
       tetrahedra and octahedra (and cubes). octa_alone, dodeca_alone,
       icosa_alone and platonic_mix are Lean proofs of parts of this
-      statement, with rational-angle helper tiles added; the positive part
-      (tetrahedra and octahedra together) is not formalized.
+      statement, with rational-angle helper tiles added; octet_tiling and
+      octet_two_to_one prove the positive part (tetrahedra and octahedra
+      together fill space).
     author_endorsement: "n/a"
 
   - title: "On angles whose squared trigonometric functions are rational"
@@ -125,13 +130,14 @@ related_formalizations:
   - id: "https://github.com/DICTOR-Master/dehn-packets-lean/blob/3ba4cfc48c83fb6daac6b6cfbe6ed0aa5dd9445e/Challenge.lean"
     relationship: "other"
     note: >-
-      The Dehn packets entry. This entry's Packets/ library is a
+      The Dehn packets entry (PALOMAR-2026-11-26-000007). This entry's Packets/ library is a
       byte-identical copy of 36 of its modules (the Dehn Canon modules under
       Packets/Canon, Angles, Rings, Tiling, Cones, Lemma2, Pieces, Exact,
       Values, GenDH, GenIH): tilings, the edge-angle sum, the independence
       of pi, alpha, beta, gamma, similar copies, the dodecahedron and the
       icosahedron. New here: PlatonicFill/ (the tetrahedron, octahedron and
-      cube, the five dihedral angles, the weights and the theorems).
+      cube, the five dihedral angles, the weights and the theorems;
+      Positive and Octet, the cube and octet tilings).
   - id: "https://github.com/DICTOR-Master/dehn-canon-lean/blob/9ea20f6dfd64fc3f10f64b1fb59a754a77e5cf57/Challenge.lean"
     relationship: "other"
     note: >-
@@ -140,18 +146,26 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized (Challenge, nine theorems): aristotle_error (no tiling of R^3
+    Formalized (Challenge, twelve theorems): aristotle_error (no tiling of R^3
     by similar copies of the regular tetrahedron); octa_alone, dodeca_alone,
     icosa_alone (the same for the regular octahedron, dodecahedron,
     icosahedron); no_tetra, no_octa, no_dodeca, no_icosa (with helper tiles
     whose dihedral angles are nonnegative rational multiples of pi, no tile
     is a copy of the polyhedron); platonic_mix (in a tiling by similar
     copies of the five Platonic polyhedra and such helpers, no tile is a
-    dodecahedron or an icosahedron). The library also proves the dihedral
-    angle of each Platonic polyhedron read from the set (te_edgeAngle,
-    oc_edgeAngle, cu_edgeAngle, dh_edgeAngle, ih_edgeAngle), not in the
-    Challenge. Not formalized: that the cube tiles alone, and the
-    tetrahedron-octahedron tiling.
+    dodecahedron or an icosahedron); added in version 2, the positive
+    side: cube_tiling (the unit cubes tile R^3, each a similar copy of
+    cuSet), octet_tiling (a tiling of R^3 by similar copies of teSet and
+    ocSet in which both occur) and octet_two_to_one (the
+    tetrahedral-octahedral honeycomb indexed by Z^3 x {0, 1, 2}: the tiles
+    k = 0, 2 are congruent copies of (1/4) teSet, the tile k = 1 of
+    (1/2) ocSet, all of edge sqrt(2)/2, and the tile (a, b, c, k) is the
+    tile (0, 0, 0, k) moved by ((a+b)/2, (a+c)/2, (b+c)/2), a vector of the
+    face-centred cubic lattice; tiles of distinct indices have disjoint
+    interiors, so every lattice translate carries two tetrahedra and one
+    octahedron). The library also proves the dihedral angle of each
+    Platonic polyhedron read from the set (te_edgeAngle, oc_edgeAngle,
+    cu_edgeAngle, dh_edgeAngle, ih_edgeAngle), not in the Challenge.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -167,12 +181,14 @@ automation:
         to the tetrahedron, octahedron and cube, and ran the Lake builds and
         the comparator against Mathlib v4.35.0-rc2 on Linux compute machines.
       cost:
-        wall_time: "about one day (24 November 2026), on the Dehn packets library"
+        wall_time: "about one day (24 November 2026), on the Dehn packets library; version 2 (the cube and octet tilings) on 22 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux machines"
       prompting_notes: >-
         DICTO asked for Aristotle's error in Lean as the next step on the
-        Dehn packets library, and for the other Platonic polyhedra with it.
+        Dehn packets library, and for the other Platonic polyhedra with it;
+        for version 2, for the positive side of the paper (the cube alone,
+        tetrahedra and octahedra together).
   spend_usd: "subscription-based"
   notes: >-
     DICTO posed the formalization and directed the work; every definition,
@@ -210,7 +226,15 @@ fidelity:
     arbitrary families of similar copies is stronger than the Lean one.
     (8) The source statements (Aristotle's claim, Gabbrielli-Jiao-Torquato)
     concern congruent or equal-size tiles; the Lean statements allow each
-    tile its own scale but keep (7).
+    tile its own scale but keep (7). (9) The positive statements are
+    existence statements: cube_tiling and octet_tiling give a tiling in
+    the sense of (2) (index type Z^3 and Z^3 x {0, 1, 2}); octet_two_to_one
+    states the ratio two to one through the lattice: every tile is a
+    translate of one of the three tiles at the origin cell, and these are
+    two tetrahedra and one octahedron. The tiles are written as solution
+    sets with the face normals of the cube or of the octahedron (the eight
+    vectors (+-1, +-1, +-1)), and each is shown equal to its copy of
+    cuSet, teSet or ocSet.
 
 review:
   status: "self-assessed"
@@ -225,7 +249,14 @@ review:
     Lean's kernel, NanoDa and con-ron. Literature: Gabbrielli-Jiao-Torquato
     2012 was read (pages 1-3); Lagarias-Zong 2012 is known through its
     summaries; Aristotle, Regiomontanus and Niven are cited only;
-    Conway-Radin-Sadun 1999 is cited from its abstract. Formal
+    Conway-Radin-Sadun 1999 is cited from its abstract. Version 2
+    controls: seven altered statements, each with the proof of the true
+    one, fail to compile: the cube tiling claimed a tiling by octahedra,
+    the octet claimed a tiling by tetrahedra alone, the unit cube at scale
+    1 instead of 1/2, the octahedron tile claimed a tetrahedron, a
+    tetrahedron tile at the octahedron's scale, the lattice vector
+    doubled, and the octahedron tile claimed a translate of a tetrahedron
+    tile. Formal
     search (24 November 2026): web searches for formal proofs (Lean,
     Isabelle, Coq, HOL) that regular tetrahedra do not tile space;
     Mathlib v4.35.0-rc2 (Mathlib.NumberTheory.Niven; no tilings of space by
@@ -279,10 +310,27 @@ alignment:
       lean: "PlatonicFillLean.platonic_mix"
       module: "Challenge"
       status: "proved"
+    - source: "paper #122, Section 3: cubes fill space alone"
+      lean: "PlatonicFillLean.cube_tiling"
+      module: "Challenge"
+      status: "proved"
+    - source: "paper #122, Section 3: tetrahedra and octahedra together fill space (the tetrahedral-octahedral honeycomb); the positive part of Gabbrielli-Jiao-Torquato 2012, p. 3"
+      lean: "PlatonicFillLean.octet_tiling"
+      module: "Challenge"
+      status: "proved"
+    - source: "the tetrahedral-octahedral honeycomb as a lattice tiling: two regular tetrahedra to one regular octahedron, all of one edge"
+      lean: "PlatonicFillLean.octet_two_to_one"
+      module: "Challenge"
+      status: "proved"
 
 acknowledgements: >-
   Mathlib (inner product spaces, measure theory, Niven's theorem, the golden
   ratio); Aristotle, whose claim this is; Regiomontanus, credited with its
   refutation; J. C. Lagarias and C. Zong for its history; I. Niven; R.
   Gabbrielli, Y. Jiao and S. Torquato for the edge-angle argument on pairs
-  of regular polyhedra.
+  of regular polyhedra. The cube and octet tilings (PlatonicFill/Positive.lean,
+  copied unchanged) come from DICTO's geometry library, where they were
+  written for DICTO's paper "Every Mix of the Platonic Solids Fills Space";
+  the same tiling construction (mkTiling) proves the "if" half of the main
+  theorem in the Lean development of DICTO's paper #44, Aristotle's
+  Pyramid.

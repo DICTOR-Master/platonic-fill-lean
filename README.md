@@ -2,6 +2,14 @@
 
 Author: DICTO.
 
+Paper: DICTO, *Which Platonic Solids Fill Space: Aristotle's Error, Machine-Checked* (paper #122, Version 1,
+25 November 2026, DICTO DOI: [10.5281/zenodo.24523530](https://doi.org/10.5281/zenodo.24523530); all versions
+10.5281/zenodo.24523529).
+
+Version 2 (22 December 2026) adds the positive side of the paper: the cube fills space alone, and regular tetrahedra
+and regular octahedra together fill space (`cube_tiling`, `octet_tiling`, `octet_two_to_one`). The nine impossibility
+theorems are unchanged.
+
 ## The theorems
 
 A tiling of 3-space here is a family of convex polytopes (bounded intersections of finitely many closed half-spaces)
@@ -20,6 +28,14 @@ standard fact behind the informal reading, not proved in Lean.
   is one: `cu_edgeAngle` in the library), no tile is a copy of that polyhedron.
 - **Mixtures of Platonic polyhedra** (`platonic_mix`): in a tiling by similar copies of the five Platonic
   polyhedra and such rational-angle polytopes, no tile is a dodecahedron or an icosahedron.
+- **The cube fills space alone** (`cube_tiling`): the unit cubes tile 3-space, each a similar copy of `cuSet`.
+- **Tetrahedra and octahedra together fill space** (`octet_tiling`): a tiling by similar copies of the regular
+  tetrahedron and the regular octahedron in which both occur, the tetrahedral–octahedral honeycomb.
+- **Two tetrahedra to one octahedron** (`octet_two_to_one`): the honeycomb indexed by `ℤ³ × {0, 1, 2}`; the tiles
+  `(a, b, c, 0)` and `(a, b, c, 2)` are congruent copies of `¼ · teSet`, the tile `(a, b, c, 1)` of `½ · ocSet` (all
+  of edge √2/2), and the tile `(a, b, c, k)` is the tile `(0, 0, 0, k)` moved by `((a+b)/2, (a+c)/2, (b+c)/2)`, a
+  vector of the face-centred cubic lattice. Tiles of distinct indices have disjoint interiors, so each lattice
+  translate carries exactly two tetrahedra and one octahedron.
 
 Dihedral angles are read from the set itself: at an edge point, the share of a small disc across the edge that lies
 in the polytope. Around an edge point of any tile the angles of the tiles there add up to 2π, each a dihedral angle
@@ -29,7 +45,7 @@ theorem, Mathlib `niven`, and a field argument). A rational weight on these four
 bounds every angle in a ring by 2; the regular tetrahedron's angle arccos(1/3) = 2γ has weight 4 under the weight
 t = 2 on γ, so it cannot occur.
 
-- `Challenge.lean`: the definitions and the nine statements, with every proof `sorry`. It imports only Mathlib.
+- `Challenge.lean`: the definitions and the twelve statements, with every proof `sorry`. It imports only Mathlib.
 - `Solution.lean`: the proofs, from the library.
 - `PlatonicFill/`: the new library (namespace `PlatonicFill`).
 - `Packets/`: the library of the Dehn packets entry, unchanged (with the Dehn Canon modules in `Packets/Canon/`).
@@ -52,6 +68,8 @@ lake build
 | `PlatonicFill/GenTE.lean`, `GenOC.lean`, `GenCU.lean` | the regular tetrahedron, octahedron and cube from exact coordinates: edge data, boundedness, interior point, Gram values of the face normals (generated; every fact rechecked by Lean on integer tables) |
 | `PlatonicFill/Solids.lean` | the dihedral angle of each of the five Platonic polyhedra, read from the set: arccos(1/3), arccos(−1/3), π/2, arccos(−1/√5), arccos(−√5/3) |
 | `PlatonicFill/Fill.lean` | the weight, the ring bound, the nine theorems |
+| `PlatonicFill/Positive.lean` | the cube tiling and the octet tiling: each tile a solution set with the normals of the cube or the octahedron, shown equal to its copy of `cuSet`, `teSet` or `ocSet`; `mkTiling` turns interior points, covering, uniqueness on strict inequalities and a finiteness count into a tiling (from DICTO's geometry library, unchanged) |
+| `PlatonicFill/Octet.lean` | the octet tiles as lattice translates; `octet_two_to_one` |
 | `Packets/` | tilings, the edge-angle sum (Lemma 2), the independence of π, α, β, γ (Lemma 3), similar copies, the dodecahedron and the icosahedron |
 | `Packets/Canon/` | the set-defined angle and the Dehn invariant (Dehn Canon) |
 
@@ -64,7 +82,12 @@ Carus Mathematical Monographs 11, 1956), used through Mathlib's `niven`. The edg
 polyhedra, not necessarily face to face, is stated by R. Gabbrielli, Y. Jiao and S. Torquato, Phys. Rev. E 86 (2012)
 041141 (pairs of regular polyhedra; `platonic_mix` treats any mixture of the five with rational-angle helpers). The
 rational independence of these dihedral angles is also in J. H. Conway, C. Radin, L. Sadun, Discrete Comput. Geom. 22
-(1999) 321–332 (arXiv:math-ph/9812019); the Lean proof does not follow it. None of these theorems is new; this entry gives their Lean proofs.
+(1999) 321–332 (arXiv:math-ph/9812019); the Lean proof does not follow it. The tetrahedral–octahedral honeycomb and the cube tiling are classical. None of these theorems is new; this entry gives their Lean proofs.
+
+The cube and octet tilings (`PlatonicFill/Positive.lean`, copied unchanged) come from DICTO's geometry library,
+where they were written for DICTO's paper "Every Mix of the Platonic Solids Fills Space"; the same construction
+(`mkTiling`) proves the "if" half of the main theorem in the Lean development of DICTO's paper #44, Aristotle's
+Pyramid.
 
 We found no earlier machine-checked proof that regular tetrahedra do not fill space, nor of any Platonic
 non-tiling result proved through dihedral angles. Sources checked (24 November 2026): web searches for formal proofs
@@ -82,6 +105,13 @@ DICTO set the question and the order of the work, with Claude (Anthropic): the L
 agent. `formalization.yaml` (section `automation`) records this in full.
 
 ## Checks
+
+Version 2 controls: seven altered statements (the cube tiling claimed a tiling by octahedra, the octet by
+tetrahedra alone, the unit cube at scale 1, the octahedron tile claimed a tetrahedron, a tetrahedron tile at scale
+½, the lattice vector doubled, the octahedron tile a translate of a tetrahedron tile), each with the proof of the
+true statement, fail to compile. `CLAIMS.md` maps every claim of the paper to the theorems that prove it.
+
+Submission: https://submit.palomar-registry.org/
 
 `scripts/check-lean-sources.py` and `scripts/verify-comparator.sh` come from Palomar's entry template (PalomarRegistry).
 They check the source rules and run `lake comparator` the way Palomar does.

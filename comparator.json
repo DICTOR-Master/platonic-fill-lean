@@ -10,7 +10,10 @@
     "PlatonicFillLean.no_octa",
     "PlatonicFillLean.no_dodeca",
     "PlatonicFillLean.no_icosa",
-    "PlatonicFillLean.platonic_mix"
+    "PlatonicFillLean.platonic_mix",
+    "PlatonicFillLean.cube_tiling",
+    "PlatonicFillLean.octet_tiling",
+    "PlatonicFillLean.octet_two_to_one"
   ],
   "definition_names": [],
   "permitted_axioms": [
