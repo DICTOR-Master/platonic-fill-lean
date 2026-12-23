@@ -28,12 +28,13 @@ standard fact behind the informal reading, not proved in Lean.
   is one: `cu_edgeAngle` in the library), no tile is a copy of that polyhedron.
 - **Mixtures of Platonic polyhedra** (`platonic_mix`): in a tiling by similar copies of the five Platonic
   polyhedra and such rational-angle polytopes, no tile is a dodecahedron or an icosahedron.
-- **The cube fills space alone** (`cube_tiling`): the unit cubes tile 3-space, each a similar copy of `cuSet`.
+- **The cube fills space alone** (`cube_tiling`): there is a tiling of 3-space by similar copies of `cuSet` (the proof uses
+  the unit cubes).
 - **Tetrahedra and octahedra together fill space** (`octet_tiling`): a tiling by similar copies of the regular
   tetrahedron and the regular octahedron in which both occur, the tetrahedral–octahedral honeycomb.
 - **Two tetrahedra to one octahedron** (`octet_two_to_one`): the honeycomb indexed by `ℤ³ × {0, 1, 2}`; the tiles
-  `(a, b, c, 0)` and `(a, b, c, 2)` are congruent copies of `¼ · teSet`, the tile `(a, b, c, 1)` of `½ · ocSet` (all
-  of edge √2/2), and the tile `(a, b, c, k)` is the tile `(0, 0, 0, k)` moved by `((a+b)/2, (a+c)/2, (b+c)/2)`, a
+  `(a, b, c, 0)` and `(a, b, c, 2)` are congruent copies of `¼ · teSet`, the tile `(a, b, c, 1)` of `½ · ocSet` (so
+  all of edge √2/2: `teSet` has edge 2√2 and `ocSet` edge √2, read from their corners; the statement gives the scales), and the tile `(a, b, c, k)` is the tile `(0, 0, 0, k)` moved by `((a+b)/2, (a+c)/2, (b+c)/2)`, a
   vector of the face-centred cubic lattice. Tiles of distinct indices have disjoint interiors, so each lattice
   translate carries exactly two tetrahedra and one octahedron.
 
@@ -86,8 +87,8 @@ rational independence of these dihedral angles is also in J. H. Conway, C. Radin
 
 The cube and octet tilings (`PlatonicFill/Positive.lean`, copied unchanged) come from DICTO's geometry library,
 where they were written for DICTO's paper "Every Mix of the Platonic Solids Fills Space"; the same construction
-(`mkTiling`) proves the "if" half of the main theorem in the Lean development of DICTO's paper #44, Aristotle's
-Pyramid.
+(`mkTiling`) proves the "if" half of the main theorem in the Palomar entry of DICTO's paper #44, Aristotle's
+Pyramid (PALOMAR-2026-12-22-000081 v1).
 
 We found no earlier machine-checked proof that regular tetrahedra do not fill space, nor of any Platonic
 non-tiling result proved through dihedral angles. Sources checked (24 November 2026): web searches for formal proofs
@@ -106,10 +107,11 @@ agent. `formalization.yaml` (section `automation`) records this in full.
 
 ## Checks
 
-Version 2 controls: seven altered statements (the cube tiling claimed a tiling by octahedra, the octet by
-tetrahedra alone, the unit cube at scale 1, the octahedron tile claimed a tetrahedron, a tetrahedron tile at scale
-½, the lattice vector doubled, the octahedron tile a translate of a tetrahedron tile), each with the proof of the
-true statement, fail to compile. `CLAIMS.md` maps every claim of the paper to the theorems that prove it.
+Version 2 controls (run during development, not part of this repository): seven altered statements, of the three
+new theorems and of the library lemmas behind them, each with the proof of the true statement, failed to compile (the
+cube tiling claimed a tiling by octahedra, the octet by tetrahedra alone, the unit cube as `cuSet` at scale 1 instead
+of ½, the octahedron tile claimed a tetrahedron, a tetrahedron tile at the octahedron's scale ½, the lattice vector
+doubled, the octahedron tile a translate of a tetrahedron tile). `CLAIMS.md` maps every claim of the paper to the theorems that prove it.
 
 Submission: https://submit.palomar-registry.org/
 

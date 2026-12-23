@@ -279,12 +279,13 @@ section
 open Set Module
 open scoped Pointwise
 
-/-- **The cube fills space alone**: the unit cubes form a tiling of 3-space. -/
+/-- **The cube fills space alone**: there is a tiling of 3-space all of whose tiles are similar copies of the cube (the
+proof uses the unit cubes). -/
 theorem cube_tiling : ∃ (ι : Type) (T : ConvexTiling ι R3), ∀ i, SimilarCopy (T.P i) cuSet := by
   sorry
 
-/-- **The regular tetrahedron and the regular octahedron together fill space** (the tetrahedral–octahedral
-honeycomb; both solids occur). -/
+/-- **The regular tetrahedron and the regular octahedron together fill space** (an existence statement, both
+solids occurring; the proof uses the tetrahedral–octahedral honeycomb, which `octet_two_to_one` describes). -/
 theorem octet_tiling : ∃ (ι : Type) (T : ConvexTiling ι R3),
     (∀ i, SimilarCopy (T.P i) teSet ∨ SimilarCopy (T.P i) ocSet) ∧
     (∃ i, SimilarCopy (T.P i) teSet) ∧ (∃ i, SimilarCopy (T.P i) ocSet) := by
@@ -292,7 +293,8 @@ theorem octet_tiling : ∃ (ι : Type) (T : ConvexTiling ι R3),
 
 /-- **The octet honeycomb, two tetrahedra to one octahedron.** A tiling of 3-space indexed by `ℤ³ × {0, 1, 2}`: the
 tiles `(a, b, c, 0)` and `(a, b, c, 2)` are regular tetrahedra `g '' (¼ · teSet)`, the tile `(a, b, c, 1)` is a
-regular octahedron `g '' (½ · ocSet)` (all of edge `√2/2`), and every tile `(a, b, c, k)` is the tile `(0, 0, 0, k)`
+regular octahedron `g '' (½ · ocSet)` (so all of edge `√2/2`: `teSet` has edge `2√2`, `ocSet` edge `√2`, read from
+their corners; the statement gives the scales), and every tile `(a, b, c, k)` is the tile `(0, 0, 0, k)`
 moved by `((a+b)/2, (a+c)/2, (b+c)/2)` (a vector of the face-centred cubic lattice). Tiles with distinct indices
 have disjoint interiors, so each lattice translate carries exactly two tetrahedra and one octahedron. -/
 theorem octet_two_to_one : ∃ T : ConvexTiling (ℤ × ℤ × ℤ × Fin 3) R3, ∀ a b c : ℤ,

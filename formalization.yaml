@@ -158,6 +158,12 @@ related_formalizations:
     note: >-
       The Dehn Canon entry (PALOMAR-2026-11-20-000003): the set-defined
       angle used here, through the Dehn packets entry.
+  - id: "https://github.com/DICTOR-Master/aristotles-pyramid-lean/blob/70154cf73040c964962de0bc14379e426a87d5c5/Challenge.lean"
+    relationship: "other"
+    note: >-
+      The Aristotle's Pyramid entry (PALOMAR-2026-12-22-000081 v1), paper
+      #44. Its tiling construction mkTiling is the one used in
+      PlatonicFill/Positive.lean for cube_tiling and octet_tiling.
 
 status:
   scope: >-
@@ -169,12 +175,14 @@ status:
     is a copy of the polyhedron); platonic_mix (in a tiling by similar
     copies of the five Platonic polyhedra and such helpers, no tile is a
     dodecahedron or an icosahedron); added in version 2, the positive
-    side: cube_tiling (the unit cubes tile R^3, each a similar copy of
-    cuSet), octet_tiling (a tiling of R^3 by similar copies of teSet and
-    ocSet in which both occur) and octet_two_to_one (the
+    side: cube_tiling (there is a tiling of R^3 by similar copies of
+    cuSet; the proof uses the unit cubes), octet_tiling (a tiling of R^3
+    by similar copies of teSet and ocSet in which both occur) and octet_two_to_one (the
     tetrahedral-octahedral honeycomb indexed by Z^3 x {0, 1, 2}: the tiles
     k = 0, 2 are congruent copies of (1/4) teSet, the tile k = 1 of
-    (1/2) ocSet, all of edge sqrt(2)/2, and the tile (a, b, c, k) is the
+    (1/2) ocSet, so all of edge sqrt(2)/2 (teSet has edge 2 sqrt(2) and
+    ocSet edge sqrt(2), read from their corners; the statement gives the
+    scales), and the tile (a, b, c, k) is the
     tile (0, 0, 0, k) moved by ((a+b)/2, (a+c)/2, (b+c)/2), a vector of the
     face-centred cubic lattice; tiles of distinct indices have disjoint
     interiors, so every lattice translate carries two tetrahedra and one
@@ -265,11 +273,13 @@ review:
     2012 was read (pages 1-3); Lagarias-Zong 2012 is known through its
     summaries; Aristotle, Regiomontanus and Niven are cited only;
     Conway-Radin-Sadun 1999 is cited from its abstract. Version 2
-    controls: seven altered statements, each with the proof of the true
-    one, fail to compile: the cube tiling claimed a tiling by octahedra,
-    the octet claimed a tiling by tetrahedra alone, the unit cube at scale
+    controls (run during development, not part of this repository):
+    seven altered statements, of the three new theorems and of the library
+    lemmas behind them, each with the proof of the true one, failed to
+    compile: the cube tiling claimed a tiling by octahedra, the octet
+    claimed a tiling by tetrahedra alone, the unit cube as cuSet at scale
     1 instead of 1/2, the octahedron tile claimed a tetrahedron, a
-    tetrahedron tile at the octahedron's scale, the lattice vector
+    tetrahedron tile at the octahedron's scale 1/2, the lattice vector
     doubled, and the octahedron tile claimed a translate of a tetrahedron
     tile. Formal
     search (24 November 2026): web searches for formal proofs (Lean,

@@ -52,7 +52,8 @@ lemma octet_translate (a b c : ℤ) (k : Fin 3) :
 
 /-- **The octet honeycomb, two tetrahedra to one octahedron.** A tiling of space indexed by `ℤ³ × {0, 1, 2}`: the
 tiles `(a, b, c, 0)` and `(a, b, c, 2)` are regular tetrahedra `g '' (¼ · teSet)`, the tile `(a, b, c, 1)` is a
-regular octahedron `g '' (½ · ocSet)` (all of edge `√2/2`), and every tile `(a, b, c, k)` is the tile `(0, 0, 0, k)`
+regular octahedron `g '' (½ · ocSet)` (so all of edge `√2/2`: `teSet` has edge `2√2`, `ocSet` edge `√2`, read from
+their corners; the statement gives the scales), and every tile `(a, b, c, k)` is the tile `(0, 0, 0, k)`
 moved by `((a+b)/2, (a+c)/2, (b+c)/2)`. -/
 theorem octet_two_to_one : ∃ T : ConvexTiling (ℤ × ℤ × ℤ × Fin 3) R3, ∀ a b c : ℤ,
     (∃ g : R3 ≃ᵃⁱ[ℝ] R3, T.P (a, b, c, 0) = g '' ((4⁻¹ : ℝ) • teSet)) ∧
